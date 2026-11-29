@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Countdown</title>
+    <style>
+      body {
+        overflow: hidden;
+      }
+      .screen {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #countDisplay {
+        font-size: 5rem;
+        display: none;
+      }
+      #btnPlay {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        width: 12rem;
+        height: 4rem;
+        color: white;
+        font-size: 2rem;
+        font-weight: 600;
+        background: darkslateblue;
+        border: 1px solid navy;
+        border-radius: 10px;
+      }
+      #btnPlay:hover {
+        box-shadow: 0 4px 3px rgba(0, 0, 0, 0.5);
+        background: navy;
+        transition: all 0.3s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="screen">
+      <button id="btnPlay">Play</button>
+      <h1 id="countDisplay">3</h1>
+    </div>
+
+    <script>
+      const btnPlay = document.getElementById("btnPlay");
+      const countDisplay = document.getElementById("countDisplay");
+
+      btnPlay.onclick = () => {
+        btnPlay.style.display = "none";
+        countDisplay.style.display = "flex";
+        countdown();
+      };
+
+      function countdown() {
+        let countInterval;
+        let count = 3;
+        countDisplay.innerText = count;
+        countInterval = setInterval(() => {
+          if (count === 1) {
+            clearInterval(countInterval);
+            countDisplay.innerText = "Go!";
+            const go = setTimeout(function () {
+              btnPlay.innerText = "Restart";
+              btnPlay.style.display = "flex";
+              countDisplay.style.display = "none";
+            }, 1000);
+          } else {
+            count--;
+            countDisplay.innerText = count;
+          }
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>
