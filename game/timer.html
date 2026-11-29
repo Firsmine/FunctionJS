@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timer</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .container {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        width: 12rem;
+        height: 4rem;
+        color: white;
+        font-size: 2rem;
+        font-weight: 600;
+        background: darkslateblue;
+        border: 1px solid navy;
+        border-radius: 10px;
+        margin: 1rem;
+      }
+      .btn:hover {
+        box-shadow: 0 4px 3px rgba(0, 0, 0, 0.5);
+        background: navy;
+        transition: all 0.3s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1><span id="timer">00:00</span></h1>
+      <button class="btn" id="btnStart">Start</button>
+    </div>
+
+    <script>
+      const timerDisplay = document.getElementById("timer");
+      const btnStart = document.getElementById("btnStart");
+      let timerInterval = null;
+
+      btnStart.onclick = () => {
+        startTimer(240);
+      };
+
+      function formatTime(secondsTotal) {
+        const minutes = Math.floor(secondsTotal / 60);
+        const seconds = Math.floor(secondsTotal % 60);
+        const minutesDisplay = minutes.toString().padStart(2, "0");
+        const secondsDisplay = seconds.toString().padStart(2, "0");
+        return `${minutesDisplay}:${secondsDisplay}`;
+      }
+      function startTimer(secondsTotal) {
+        if (timerInterval === null) {
+          timerDisplay.textContent = formatTime(secondsTotal);
+          timerInterval = setInterval(() => {
+            secondsTotal--;
+            if (secondsTotal <= 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              timerDisplay.textContent = "00:00";
+            } else {
+              timerDisplay.textContent = formatTime(secondsTotal);
+            }
+          }, 1000);
+        }
+      }
+    </script>
+  </body>
+</html>
