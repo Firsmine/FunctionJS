@@ -27,7 +27,6 @@
       const grid = 15;
       const paddleWeight = grid * 5;
       const maxPaddleY = canvas.height - grid - paddleWeight;
-
       let paddleSpeed = 6;
       let ballSpeed = 5;
 
@@ -45,7 +44,6 @@
         height: paddleWeight,
         dy: 0,
       };
-
       const ball = {
         x: canvas.width / 2,
         y: canvas.height / 2,
@@ -55,7 +53,6 @@
         dx: ballSpeed,
         dy: -ballSpeed,
       };
-
       function collides(obj1, obj2) {
         return (
           obj1.x < obj2.x + obj2.width &&
@@ -64,7 +61,6 @@
           obj1.y + obj1.height > obj2.y
         );
       }
-
       function loop() {
         requestAnimationFrame(loop);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -82,7 +78,6 @@
         } else if (rightPaddle.y > maxPaddleY) {
           rightPaddle.y = maxPaddleY;
         }
-
         ctx.fillStyle = "white";
         ctx.fillRect(
           leftPaddle.x,
@@ -96,7 +91,6 @@
           rightPaddle.width,
           rightPaddle.height,
         );
-
         ball.x += ball.dx;
         ball.y += ball.dy;
 
@@ -107,7 +101,6 @@
           ball.y = canvas.height - grid * 2;
           ball.dy *= -1;
         }
-
         if ((ball.x < 0 || ball.x > canvas.width) && !ball.resetting) {
           ball.resetting = true;
           setTimeout(() => {
@@ -116,7 +109,6 @@
             ball.y = canvas.height / 2;
           }, 400);
         }
-
         if (collides(ball, leftPaddle)) {
           ball.dx *= -1;
           ball.x - leftPaddle.x + leftPaddle.width;
@@ -125,7 +117,6 @@
           ball.x = rightPaddle.x - ball.width;
         }
         ctx.fillRect(ball.x, ball.y, ball.width, ball.height);
-
         ctx.fillStyle = "lightgrey";
         ctx.fillRect(0, 0, canvas.width, grid);
         ctx.fillRect(0, canvas.height - grid, canvas.width, canvas.height);
@@ -135,22 +126,22 @@
         }
       }
       document.addEventListener("keydown", function (e) {
-        if (e.which === 38) {
+        if (e.key === "ArrowUp") {
           rightPaddle.dy = -paddleSpeed;
-        } else if (e.which === 40) {
+        } else if (e.key === "ArrowDown") {
           rightPaddle.dy = paddleSpeed;
         }
-        if (e.which === 87) {
+        if (e.key.toLowerCase() === "w") {
           leftPaddle.dy = -paddleSpeed;
-        } else if (e.which === 83) {
+        } else if (e.key.toLowerCase() === "s") {
           leftPaddle.dy = paddleSpeed;
         }
       });
       document.addEventListener("keyup", function (e) {
-        if (e.which === 38 || e.which === 40) {
+        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
           rightPaddle.dy = 0;
         }
-        if (e.which === 83 || e.which === 87) {
+        if (e.key.toLowerCase() === "w" || e.key.toLowerCase() === "s") {
           leftPaddle.dy = 0;
         }
       });
