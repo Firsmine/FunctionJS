@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RGB Slider</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        max-width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        background-color: bisque;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        padding: 1rem;
+        font-weight: 600;
+        background-color: black;
+      }
+      .slider {
+        width: 500px;
+        height: 50px;
+        padding: 1rem;
+        align-items: center;
+        justify-content: center;
+        border: none;
+      }
+      input {
+        width: 350px;
+      }
+      label,
+      output {
+        padding: 2px 9px;
+        border-radius: 5px;
+        color: #000;
+        font-size: 1.1em;
+        margin: 0 1rem;
+      }
+      label[for="r"] {
+        background-color: #f00;
+      }
+      label[for="g"] {
+        background-color: #0f0;
+      }
+      label[for="b"] {
+        background-color: #00f;
+      }
+      #hex {
+        min-width: 5em;
+        font-size: 3em;
+        background-color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="container">
+      <fieldset class="slider">
+        <label for="r">R</label>
+        <input type="range" min="0" max="255" id="r" step="1" value="0" />
+      </fieldset>
+
+      <fieldset class="slider">
+        <label for="g">G</label>
+        <input type="range" min="0" max="255" id="g" step="1" value="0" />
+      </fieldset>
+
+      <fieldset class="slider">
+        <label for="b">B</label>
+        <input type="range" min="0" max="255" id="b" step="1" value="0" />
+      </fieldset>
+
+      <output id="hex">RGB (0,0,0)</output>
+    </div>
+
+    <script>
+      const background = document.getElementById("container");
+      const r = document.getElementById("r");
+      const g = document.getElementById("g");
+      const b = document.getElementById("b");
+      const hexOutput = document.getElementById("hex");
+
+      function setColor() {
+        const rHex = parseInt(r.value, 10).toString(16);
+        const gHex = parseInt(g.value, 10).toString(16);
+        const bHex = parseInt(b.value, 10).toString(16);
+        const hex = "#" + pad(rHex) + pad(gHex) + pad(bHex);
+        const rgbText = `RGB (${r.value}, ${g.value}, ${b.value})`;
+        background.style.backgroundColor = hex;
+        hexOutput.value = rgbText;
+      }
+      function pad(n) {
+        return n.length < 2 ? "0" + n : n;
+      }
+      r.addEventListener("input", setColor);
+      g.addEventListener("input", setColor);
+      b.addEventListener("input", setColor);
+      setColor();
+    </script>
+  </body>
+</html>
