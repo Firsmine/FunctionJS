@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>imageFilter</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        max-width: 100%;
+        height: 100vh;
+        overflow: hidden;
+      }
+      select {
+        width: 6rem;
+        height: 2rem;
+        font-size: 1rem;
+        padding: 0 10px;
+        border-radius: 10px;
+      }
+      .container article,
+      aside,
+      figure,
+      footer,
+      header,
+      hgroup,
+      menu,
+      nav,
+      section {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <img
+        id="image-swap"
+        name="image-swap"
+        src="img/athena.jpg"
+        alt="real image"
+      />
+      <img
+        class="darken"
+        id="image-filter"
+        name="image-filter"
+        src="img/athena.jpg"
+        alt="filtered image"
+        style="display: none"
+      /><br />
+      <select name="image" id="image" onchange="setImage(this)">
+        <option value="image" selected disabled>Image</option>
+        <option value="img/athena.jpg">Athena</option>
+        <option value="img/mona-lisa.jpg">Monalisa</option>
+        <option value="img/theKiss.jpg">The Kiss</option>
+        <option value="img/young-pearl.jpg">Young Pearl</option>
+      </select>
+      <select name="filter" id="filter" onchange="setFilter(this)">
+        <option value="filter" selected disabled>Filter</option>
+        <option value="brightness(0.4)">Darken</option>
+        <option value="brightness(1.3)">Lighten</option>
+      </select>
+    </div>
+
+    <script>
+      function setImage(realimage) {
+        const image = document.getElementsByName("image-swap")[0];
+        image.src = realimage.options[realimage.selectedIndex].value;
+
+        const image2 = document.getElementsByName("image-filter")[0];
+        image2.src = realimage.options[realimage.selectedIndex].value;
+      }
+      function setFilter(filteredImage) {
+        var image = document.getElementsByName("image-filter")[0];
+        image.style.filter =
+          filteredImage.options[filteredImage.selectedIndex].value;
+        let display = "inline-block";
+        if (filteredImage.value == "filter") {
+          display = "none";
+        }
+        image.style.display = display;
+      }
+    </script>
+  </body>
+</html>
