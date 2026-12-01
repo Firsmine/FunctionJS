@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Grid</title>
+    <style>
+      .item1 {
+        grid-area: title;
+        background-color: #fdd633;
+      }
+      .item2 {
+        grid-area: nav1;
+        background-color: #f6c0cb;
+      }
+      .item3 {
+        grid-area: nav2;
+        background-color: #f6c0cb;
+      }
+      .item4 {
+        grid-area: nav3;
+        background-color: #f6c0cb;
+      }
+      .item5 {
+        grid-area: post-title;
+        background-color: #b0d9e6;
+      }
+      .item6 {
+        grid-area: side;
+        background-color: #f6a94b;
+      }
+      .item7 {
+        grid-area: meta;
+        background-color: #97ed94;
+      }
+      .item8 {
+        grid-area: main;
+        background-color: #d3d3d3;
+      }
+      .item9 {
+        grid-area: ads;
+        background-color: #3a7e12;
+      }
+      .item10 {
+        grid-area: main-image;
+        background-color: #fff837;
+      }
+      .item11 {
+        grid-area: other;
+        background-color: #dc5ff8;
+      }
+      .item12 {
+        grid-area: footer;
+        background-color: #9f887f;
+      }
+      .container {
+        display: grid;
+        grid-template-areas:
+          "title title title nav1 nav2 nav3"
+          "post-title post-title post-title post-title post-title side"
+          "meta main main main main side"
+          "meta main main main main ads"
+          "meta main-image main-image main-image main-image ads"
+          "meta main-image main-image main-image main-image other"
+          "meta main-image main-image main-image main-image other"
+          "footer footer footer footer footer footer";
+        grid-gap: 5px;
+        padding: 10px;
+      }
+      .container div {
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="item1">Site Title</div>
+      <div class="item2">Nav 1</div>
+      <div class="item3">Nav 2</div>
+      <div class="item4">Nav 3</div>
+      <div class="item5">Post Title</div>
+      <div class="item6">Side Bar</div>
+      <div class="item7">Post Meta</div>
+      <div class="item8">Main Content</div>
+      <div class="item9">Ads</div>
+      <div class="item10">Main Content Image</div>
+      <div class="item11">Other Stuffs</div>
+      <div class="item12">@2067 footer</div>
+    </div>
+  </body>
+</html>
