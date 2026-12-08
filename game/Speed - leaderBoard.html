@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typing Speed Test</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #222;
+        color: white;
+        text-align: center;
+        padding: 30px;
+      }
+      .container {
+        max-width: 700px;
+        margin: auto;
+      }
+      input,
+      button {
+        padding: 12px;
+        margin: 8px;
+        border-radius: 6px;
+        border: none;
+      }
+      input {
+        width: 70%;
+      }
+      button {
+        cursor: pointer;
+        background: slateblue;
+        color: white;
+      }
+      button:disabled {
+        background: gray;
+        cursor: not-allowed;
+      }
+      .text-box {
+        background: navy;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        font-size: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: #1f2937;
+      }
+      th,
+      td {
+        padding: 12px;
+        border: 1px solid #4b5563;
+      }
+      th {
+        background: #16a34a;
+      }
+      textarea {
+        width: 90%;
+        height: 100px;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Typing Speed Test</h1>
+      <input type="text" id="playerName" placeholder="Enter your name" />
+      <div class="text-box" id="textDisplay">
+        The quick brown fox jumps over the lazy dog.
+      </div>
+
+      <textarea
+        id="typingInput"
+        placeholder="Start typing here..."
+        disabled
+      ></textarea>
+
+      <h2>Time: <span id="timer">30</span>s</h2>
+      <h2>Score: <span id="score">0</span></h2>
+
+      <button id="startBtn" onclick="startGame()">Start Test</button>
+      <button id="resetBtn" onclick="resetGame()">Reset</button>
+
+      <h2>Leaderboard</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Score</th>
+            <th>Time (s)</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+
+    <script>
+      const sampleText = "The quick brown fox jumps over the lazy dog.";
+      let timeLeft = 30;
+      let timerInterval = null;
+      let score = 0;
+      let startTime = 0;
+
+      const playerName = document.getElementById("playerName");
+      const typingInput = document.getElementById("typingInput");
+      const timerDisplay = document.getElementById("timer");
+      const scoreDisplay = document.getElementById("score");
+      const textDisplay = document.getElementById("textDisplay");
+      const leaderboardBody = document.getElementById("leaderboardBody");
+
+      let leaderboard = JSON.parse(localStorage.getItem("leaderboard")) || [];
+      function startGame() {
+        if (playerName.value.trim() === "") {
+          alert("Please enter your name!");
+          return;
+        }
+        clearInterval(timerInterval);
+        timeLeft = 30;
+        score = 0;
+        timerDisplay.textContent = timeLeft;
+        scoreDisplay.textContent = score;
+        typingInput.value = "";
+        typingInput.disabled = false;
+        typingInput.focus();
+        textDisplay.textContent = sampleText;
+        startTime = Date.now();
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          timerDisplay.textContent = timeLeft;
+          if (timeLeft <= 0) {
+            endGame();
+          }
+        }, 1000);
+      }
+      typingInput.addEventListener("input", () => {
+        const typedText = typingInput.value;
+        const correctCharacters = typedText.split("").filter((char, index) => {
+          return char === sampleText[index];
+        }).length;
+        score = correctCharacters;
+        scoreDisplay.textContent = score;
+        if (typedText === sampleText) {
+          endGame();
+        }
+      });
+      function endGame() {
+        clearInterval(timerInterval);
+        typingInput.disabled = true;
+        const elapsedTime = Math.min(30, (Date.now() - startTime) / 1000);
+        const player = {
+          name: playerName.value.trim(),
+          score: score,
+          time: Number(elapsedTime.toFixed(2)),
+        };
+        leaderboard.push(player);
+        saveLeaderboard();
+        renderLeaderboard();
+        alert("Game Over! Your score: " + score);
+      }
+      function saveLeaderboard() {
+        leaderboard.sort((a, b) => {
+          if (b.score !== a.score) {
+            return b.score - a.score;
+          }
+          return a.time - b.time;
+        });
+        leaderboard = leaderboard.slice(0, 10);
+        localStorage.setItem("leaderboard", JSON.stringify(leaderboard));
+      }
+      function renderLeaderboard() {
+        leaderboardBody.innerHTML = "";
+        leaderboard.forEach((player, index) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${index + 1}</td>
+            <td></td>
+            <td>${player.score}</td>
+            <td>${player.time}</td>
+        `;
+          row.children[1].textContent = player.name;
+          leaderboardBody.appendChild(row);
+        });
+      }
+      function resetGame() {
+        clearInterval(timerInterval);
+        timeLeft = 30;
+        score = 0;
+        timerDisplay.textContent = timeLeft;
+        scoreDisplay.textContent = score;
+        typingInput.value = "";
+        typingInput.disabled = true;
+        startBtn.disabled = false;
+      }
+      renderLeaderboard();
+    </script>
+  </body>
+</html>
