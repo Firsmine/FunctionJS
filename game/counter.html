@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Counter</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+      }
+      .btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        width: 12rem;
+        height: 4rem;
+        color: white;
+        font-size: 2rem;
+        font-weight: 600;
+        background: darkslateblue;
+        border: 1px solid navy;
+        border-radius: 10px;
+        margin: 1rem;
+      }
+      .btn:hover {
+        box-shadow: 0 4px 3px rgba(0, 0, 0, 0.5);
+        background: navy;
+        transition: all 0.3s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button class="btn" id="btnCount">Click me!</button>
+      <h1 id="countDisplay">Count = 0</h1>
+    </div>
+
+    <script>
+      const btnCount = document.getElementById("btnCount");
+      const countDisplay = document.getElementById("countDisplay");
+      let count = 0;
+      btnCount.addEventListener("click", () => {
+        count += 1;
+        countDisplay.textContent = `Count = ${count}`;
+        if (count === 10) {
+          countDisplay.textContent = "You hit 10!";
+        }
+      });
+    </script>
+  </body>
+</html>
