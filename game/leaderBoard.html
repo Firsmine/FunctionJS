@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #111827;
+        color: white;
+        text-align: center;
+        padding: 30px;
+      }
+      input,
+      button {
+        padding: 10px;
+        margin: 5px;
+      }
+      table {
+        width: 80%;
+        margin: 20px auto;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        border: 1px solid white;
+        padding: 12px;
+      }
+      th {
+        background: slateblue;
+      }
+      button {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Leaderboard Input</h1>
+    <input id="name" placeholder="Player name" />
+    <input id="score" type="number" placeholder="Score" />
+    <input id="time" type="number" placeholder="Time" />
+    <button onclick="addPlayer()">Add Player</button>
+
+    <h2>Leaderboard</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Name</th>
+          <th>Score</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboard"></tbody>
+    </table>
+    <button onclick="clearLeaderboard()">Clear Leaderboard</button>
+
+    <script>
+      let players = JSON.parse(localStorage.getItem("players")) || [];
+      function addPlayer() {
+        const nameInput = document.getElementById("name");
+        const scoreInput = document.getElementById("score");
+        const timeInput = document.getElementById("time");
+        const name = nameInput.value.trim();
+        const score = Number(scoreInput.value);
+        const time = Number(timeInput.value);
+        if (
+          name === "" ||
+          document.getElementById("score").value === "" ||
+          document.getElementById("time").value === "" ||
+          !Number.isFinite(score) ||
+          !Number.isFinite(time) ||
+          score < 0 ||
+          time <= 0
+        ) {
+          alert("Please enter valid data!");
+          return;
+        }
+        const player = {
+          name: name,
+          score: score,
+          time: time,
+        };
+        players.push(player);
+        saveData();
+        displayLeaderboard();
+        nameInput.value = "";
+        scoreInput.value = "";
+        timeInput.value = "";
+      }
+      function sortPlayers() {
+        players.sort((a, b) => {
+          if (b.score !== a.score) {
+            return b.score - a.score;
+          }
+          return a.time - b.time;
+        });
+      }
+      function saveData() {
+        localStorage.setItem("players", JSON.stringify(players));
+      }
+      function displayLeaderboard() {
+        sortPlayers();
+        const table = document.getElementById("leaderboard");
+        table.innerHTML = "";
+        players.forEach((player, index) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${index + 1}</td>
+            <td></td>
+            <td>${player.score}</td>
+            <td>${player.time}</td>
+        `;
+          row.children[1].textContent = player.name;
+          table.appendChild(row);
+        });
+      }
+      function clearLeaderboard() {
+        players = [];
+        localStorage.removeItem("players");
+        displayLeaderboard();
+      }
+      displayLeaderboard();
+    </script>
+  </body>
+</html>
