@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Filter</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #111827;
+        color: white;
+        text-align: center;
+        padding: 30px;
+      }
+      input,
+      select,
+      button {
+        padding: 10px;
+        margin: 8px;
+      }
+      table {
+        width: 80%;
+        margin: 20px auto;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        border: 1px solid white;
+        padding: 12px;
+      }
+      th {
+        background: slateblue;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Student Data Filter</h1>
+    <input type="text" id="search" placeholder="Search student..." />
+
+    <select id="classFilter">
+      <option value="All">All Classes</option>
+      <option value="X RPL">X RPL</option>
+      <option value="X TKJ">X TKJ</option>
+      <option value="X DKV">X DKV</option>
+    </select>
+
+    <select id="statusFilter">
+      <option value="All">All Status</option>
+      <option value="Passed">Passed</option>
+      <option value="Failed">Failed</option>
+    </select>
+    <button onclick="resetFilter()">Reset</button>
+
+    <h2>Student List</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Class</th>
+          <th>Score</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="studentList"></tbody>
+    </table>
+
+    <script>
+      const students = [
+        { name: "Andi", className: "X RPL", score: 90 },
+        { name: "Budi", className: "X TKJ", score: 65 },
+        { name: "Citra", className: "X RPL", score: 85 },
+        { name: "Dina", className: "X DKV", score: 50 },
+        { name: "Eko", className: "X TKJ", score: 75 },
+        { name: "Fira", className: "X RPL", score: 95 },
+      ];
+      const searchInput = document.getElementById("search");
+      const classFilter = document.getElementById("classFilter");
+      const statusFilter = document.getElementById("statusFilter");
+      const studentList = document.getElementById("studentList");
+      function filterStudents() {
+        const keyword = searchInput.value.toLowerCase();
+        const selectedClass = classFilter.value;
+        const selectedStatus = statusFilter.value;
+        const filteredStudents = students.filter((student) => {
+          const matchName = student.name.toLowerCase().includes(keyword);
+          const matchClass =
+            selectedClass === "All" || student.className === selectedClass;
+          const matchStatus =
+            selectedStatus === "All" ||
+            (selectedStatus === "Passed" && student.score >= 75) ||
+            (selectedStatus === "Failed" && student.score < 75);
+          return matchName && matchClass && matchStatus;
+        });
+        displayStudents(filteredStudents);
+      }
+      function displayStudents(data) {
+        studentList.innerHTML = "";
+        data.forEach((student) => {
+          const status = student.score >= 75 ? "Passed" : "Failed";
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td></td>
+            <td>${student.className}</td>
+            <td>${student.score}</td>
+            <td>${status}</td>
+        `;
+          row.children[0].textContent = student.name;
+          studentList.appendChild(row);
+        });
+      }
+      function resetFilter() {
+        searchInput.value = "";
+        classFilter.value = "All";
+        statusFilter.value = "All";
+        filterStudents();
+      }
+      searchInput.addEventListener("input", filterStudents);
+      classFilter.addEventListener("change", filterStudents);
+      statusFilter.addEventListener("change", filterStudents);
+      displayStudents(students);
+    </script>
+  </body>
+</html>
